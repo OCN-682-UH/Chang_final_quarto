@@ -44,7 +44,7 @@ Team members collected data on 24 October 2026 directly offshore of Moku o Loʻe
 **Photogrammetry**: Rapid photos were taken of each sculpture underwater and further developed in Metashape using Agisoft Software to generate 3D orthomosaics.
 **Recruits**: Juvenile coral recruits were counted, measured, and located on each sculpture.
 
-### Data:
+### [Data]():
 
 * data_dictionary_final.csv
 * recruit_data.csv
@@ -58,14 +58,14 @@ Team members collected data on 24 October 2026 directly offshore of Moku o Loʻe
 This project was created in a quarto document format in R Studio.
 
 Packages used: 
-tidyverse - read_csv, select, mutate, left_join, group_by
-habtools - surface_area, planar_area, rugosity, height, sphericity
-Rvcg - vcgPlyRead, vcgVolume
-plotly - ggplotly()
-gganimate - transition_states, ease_aes, anim_save
-here - all the file paths
-leaflet - the map
-tidygeocoder - geo()
-kableExtra - kable_minimal, kable_styling
-PNWColors - pnw_palette()
+* **tidyverse** - read_csv, select, mutate, left_join, group_by
+* **habtools** - surface_area, planar_area, rugosity, height, sphericity
+* **Rvcg** - vcgPlyRead, vcgVolume
+* **plotly** - ggplotly()
+* **gganimate** - transition_states, ease_aes, anim_save
+* **here** - all the file paths
+* **leaflet** - the map
+* **tidygeocoder** - geo()
+* **kableExtra** - kable_minimal, kable_styling
+* **PNWColors** - pnw_palette()
 
