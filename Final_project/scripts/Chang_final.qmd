@@ -12,13 +12,9 @@ format:
     fig-align: center
 warning: FALSE
 theme: 
-  dark: cosmo
+  dark: minty
 editor: visual
 ---
-
-A clear question or data story. Your outputs should work together to answer a question or communicate a coherent scientific story. • A stand-alone public GitHub repository in the OCN 682 organization with the code, appropriate data, metadata, documentation, and rendered output needed to understand the project. • At least three substantive outputs that contribute to the story. Outputs may include figures, maps, tables, animations, interactive visualizations, model summaries, or reusable functions. Three minor variations of the same plot do not count as three distinct outputs. • At least one output that requires meaningful data transformation, integration, iteration, modeling, or other processing beyond simply plotting raw variables. • A reproducible workflow. Someone cloning your repository should be able to reproduce the main project output by following the README. • Publication-quality communication. Figures, tables, maps, dashboards, or other outputs should be accurate, legible, appropriately labeled, and designed for the intended audience. • Independent R coding. The project should demonstrate your own ability to write, debug, organize, and explain your code. You are not permitted to use any form of AI for your independent project.
-
-
 
 ## Introduction
 
@@ -33,26 +29,14 @@ In this project, I looked at four underwater sculptures with different shapes an
 ![coral spawn](https://upload.wikimedia.org/wikipedia/commons/1/1b/Brain_coral_spawning.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
 
 ```{r}
-library(raster)
-library(sf)
+library(tidyverse)
 library(habtools)
-library(ggplot2)
+library(Rvcg)
 library(plotly)
 library(gganimate)
-library(gifski)
-library(Rvcg)
-library(plyr)
-library(dplyr)
-library(tidyverse)
-library(lubridate)
-library(plotly)
 library(here)
-library(maps)
-library(mapdata)
-library(mapproj)
 library(leaflet)
 library(tidygeocoder)
-library(leafpop)
 library(knitr)
 library(kableExtra)
 library(PNWColors)
@@ -60,19 +44,11 @@ library(PNWColors)
 
 ## Background Information
 
-Data was collected from Kāneʻohe Bay, specifically, right outside of Moku o Loʻe.
+Data was collected from Kāneʻohe Bay, specifically, right outside of Moku o Loʻe. Four sculptures had been created by an artist one year ago to test the hypothesis of coral recruitment correlating to reef complexity. My classmates and I recorded the recruit data and the geometry data on these four sculptures.
 
 ```{r}
 mokuoloe <- geo("Moku o Loe", method = "osm") #locating Moku o Loʻe
 ```
-
-
-
-
-
-
-
-
 
 ```{r}
 #| label: fig-sample_sites
@@ -94,6 +70,15 @@ leaflet(mokuoloe) |>
 
 raw_recruits <- read_csv(here::here("Final_project", "data", "recruit_data.csv"))
 
+head(raw_recruits)
+
+```
+#### Data Dictionary
+
+```{r}
+data_dictionary <- read_csv(here("Final_project", "data", "data_dictionary_final.csv"))
+
+data_dictionary
 ```
 
 #### Orthomosaics
@@ -215,7 +200,7 @@ recruit_size<- clean_recruits |>
   labs(x= "Structure Type", y = "Size (mm)")+ 
   theme_classic()
 
-ggplotly(recruit_size)
+ggplotly(recruit_size) # make interactive
 
 ggsave(here("Final_project", "outputs", "recruit_size.png"))
 ```
@@ -258,18 +243,18 @@ Comparing recruit size vs exposure per sculpture
 
 ```{r}
 
-plot_exposure <- function(data = clean_recruits, sculpture_name) {
+plot_exposure <- function(data = clean_recruits, sculpture_name) { # the changing variable is sculpture
   df <- data |> filter(sculpture == sculpture_name)
 
   pal <- pnw_palette("Lake", 2, type = "discrete") # specific color palette **aesthetic**
 
   ggplot(df, aes(x = exposure, y = size_mm, fill = exposure, color = exposure)) +
     geom_boxplot(alpha = 0.4) +
-    geom_jitter(width = 0.15, size = 2) +
-    scale_fill_manual(values = pal, guide = "none") +
-    scale_color_manual(values = pal, guide = "none") +
+    geom_jitter(width = 0.15, size = 2) + # condense jitter
+    scale_fill_manual(values = pal, guide = "none") + # filling the box with color
+    scale_color_manual(values = pal, guide = "none") + # no legend for colors
     labs(
-      title = sculpture_name,
+      title = sculpture_name, # according the sculpture
       x = "Exposure",
       y = "Recruit size (mm)"
     ) +
@@ -293,20 +278,24 @@ plot_exposure(sculpture_name = "sculpture2")
 ```
 
 ```{r}
+#| label: fig-animate
+#| fig-cap: "Correlation between rugosity and recruit size accross all 4 sculptures displayed between both exposed and protected areas"
+
 exposure_animate <- ggplot(combine_structures,
                     aes(x = rugosity, y = size_mm,
                         color = exposure, group = sculpture)) +
   geom_point(size = 8) +
   labs(x = "Rugosity", y = "Recruit Size (mm)",
-       title = "Recruits: {closest_state}") +
+       title = "Recruits: {closest_state}") + # basic ggplot creation
   scale_color_manual("Exposure", values = pnw_palette("Lake", 2)) + #pretty colors again
   theme_bw() +
-  transition_states(exposure, transition_length = 3, state_length = 2) + # transition wait time
-  ease_aes("linear")
+  transition_states(exposure, transition_length = 3, state_length = 2) + # transition between exposure
+  ease_aes("linear") # how long the transition is
 
-animate(exposure_animate)
+animate(exposure_animate) #animate the plot
 
-anim_save(here("Final_project", "outputs", "exposure_animate.gif"), animation = exposure_animate)
+ anim_save(here("Final_project", "outputs", "exposure_animate.gif"), animation = exposure_animate)
+#save as an animation
 ```
 
 ```{r}
@@ -314,13 +303,13 @@ anim_save(here("Final_project", "outputs", "exposure_animate.gif"), animation = 
 #| fig-cap: "Correlation between rugosity and height of recruits accross all 4 sculptures displayed by total number of recruits "
 
 sculpture_exposure <- combine_structures |>
-  group_by(sculpture, rugosity, height, exposure) |> # splits the data into groups
+  group_by(sculpture, rugosity, surface_area, exposure) |> # splits the data into groups
   summarise(n = n(), .groups = "drop") # counts the total number of recruits for each sculpture
 
 fun <- ggplot(sculpture_exposure,
-       aes(x = rugosity, y = height, size = n, color = exposure)) +
+       aes(x = rugosity, y = surface_area, size = n, color = exposure)) +
   geom_point(alpha = 0.8) +
-  labs(x= "Rugosity", y = "Height (mm)")+
+  labs(x= "Rugosity", y = "Surface Area (mm^2)")+
   scale_color_manual("Exposure",
                      values = pnw_palette("Lake", 2)) +
   scale_size("Recruits", range = c(5, 15)) +
@@ -329,10 +318,9 @@ fun <- ggplot(sculpture_exposure,
 ggplotly(fun)
 ```
 
-
 ## Discussion
 
-I found that sculptures 1 and 3 tended to have larger juvenile coral recruits, while sculptures 2 and 4 tended to have smaller coral recruits (Figure 1). This finding could be due to the mushroom-shaped sculptures displaying higher average rugosity and fractal dimension (Table 1). Since rugosity and fractal dimension are indicators of habitat complexity, juvenile recruits may prefer to settle on artificial reef sculptures with higher rugosity and fractal dimension because they are more protected from mortality pressures such as predation, wave energy, etc. Recruits that settle on sculptures with higher complexity measures may therefore have greater survival success during this critical development stage and are able to grow larger. However, we also found that juvenile recruit abundance did not display a perceptible pattern across sculpture type. While mushroom-shaped sculpture 3 had the highest amount of recruits, dome-shaped sculpture 2 had the second highest recruit abundance (Figure 2). Mushroom- shaped sculpture 1 had third highest recruit abundance, and dome-shaped sculpture 4 had the lowest recruit abundance. Therefore, more data is needed to determine the relationship between sculpture complexity and juvenile recruit abundance. Juvenile recruits with smaller body size tended to be found on protected sculpture surfaces (Figure \_). This finding indicates that during settlement, coral larvae prefer to settle on substrate that is shielded from mortality pressures, such as in crevices or under overhangs. However, settling on protected surfaces may have a trade-off with light availability. Recruits on exposed surfaces had larger body size on average, so larvae that settle on exposed surfaces may be able to grow larger due to the increased light availability despite exposed surfaces posing greater mortality risks.
+I found that sculptures 1 and 3 tended to have larger juvenile coral recruits, while sculptures 2 and 4 tended to have smaller coral recruits (@fig-recruit-size). This finding could be due to the mushroom-shaped sculptures displaying higher average rugosity (@tbl-sculpture). Since rugosity is an indicator of habitat complexity, juvenile recruits may prefer to settle on artificial reef sculptures with higher rugosity because they are more protected from mortality pressures such as predation, wave energy, etc. Recruits that settle on sculptures with higher complexity measures may therefore have greater survival success during this critical development stage and are able to grow larger, this was not clearly seen in the data (@fig-recruit-rugosity). However, we also found that juvenile recruit abundance did not display a perceptible pattern across sculpture type. While mushroom-shaped sculpture 3 had the highest amount of recruits, dome-shaped sculpture 2 had the second highest recruit abundance. Mushroom- shaped sculpture 1 had third highest recruit abundance, and dome-shaped sculpture 4 had the lowest recruit abundance. Therefore, more data is needed to determine the relationship between sculpture complexity and juvenile recruit abundance. Juvenile recruits with smaller body size tended to be found on protected sculpture surfaces (@fig-animate). This finding indicates that during settlement, coral larvae prefer to settle on substrate that is shielded from mortality pressures, such as in crevices or under overhangs. However, settling on protected surfaces may have a trade-off with light availability. Recruits on exposed surfaces had larger body size on average, so larvae that settle on exposed surfaces may be able to grow larger due to the increased light availability despite exposed surfaces posing greater mortality risks.
 
 ## References
 

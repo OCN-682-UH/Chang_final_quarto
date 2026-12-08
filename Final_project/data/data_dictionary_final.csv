@@ -1,0 +1,10 @@
+name,plot_name (pretty name),description
+recruit_ID,recruit number,Number identification of each recruit. Every row is a different recruit.
+sculpture,type of sculpture,Type of sculpture and number.
+observer,observer,Who collected the data.
+size_mm,size (mm),Size of individual recruit in milimeters.
+dome_location,dome sculpture location,Where were the dome sculptures located.
+mushroom_location,mushroom sculpture location,Where were the mushroom sculptures located.
+exposure,exposure,Were the recruits exposed or protected?
+morphology,morphology,Were there clear morphological traits?
+location_notes,location notes,Any additional notes about the location of the recruit.
