@@ -13,6 +13,8 @@ All findings from this study are [here](https://01a256f6-811a-94be-2586-bc414265
 
 ![coral spawn](https://upload.wikimedia.org/wikipedia/commons/1/1b/Brain_coral_spawning.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
 
+## Repository Structure
+
 ```
 ├── OCN682_Final_Independent_Project_Fall2026.pdf
 ├── data
@@ -33,4 +35,19 @@ All findings from this study are [here](https://01a256f6-811a-94be-2586-bc414265
     └── Chang_final_files
 
 ```
+# Reproducing Data
+
+This project was created in a quarto document format in R version 4.4.2.
+
+Packages used: 
+tidyverse - read_csv, select, mutate, left_join, group_by
+habtools - surface_area, planar_area, rugosity, height, sphericity
+Rvcg - vcgPlyRead, vcgVolume
+plotly - ggplotly()
+gganimate - transition_states, ease_aes, anim_save
+here - all the file paths
+leaflet - the map
+tidygeocoder - geo()
+kableExtra - kable_minimal, kable_styling
+PNWColors - pnw_palette()
 
