@@ -1,0 +1,39 @@
+recruit_ID,sculpture,observer,size_mm,dome_location,mushroom_location,exposure,morphology,location_notes
+1,dome_1,hailey,8,inside,NA,exposed,NA,crevice left of ridges
+2,dome_1,hailey,3,inside,NA,protected,NA,crevice left of bumps
+3,dome_1,hailey,3,inside,NA,protected,NA,crevice left of bumps
+4,dome_1,hailey,3,inside,NA,protected,NA,crevice left of bumps
+5,dome_1,hailey,3,inside,NA,protected,NA,crevice left of bumps
+6,dome_1,hailey,2,inside,NA,protected,NA,crevice left of shells
+7,dome_1,hailey,2,inside,NA,protected,NA,crevice left of shells
+8,dome_1,hailey,2,inside,NA,protected,NA,crevice left of shells
+9,dome_1,hailey,5,outside,NA,protected,NA,on outside ridges
+10,dome_1,hailey,5,inside,NA,protected,NA,crevice left of ridges/in bumps
+11,dome_2,annemarie,10,outside,NA,exposed,NA,
+12,dome_2,annemarie,2,outside,NA,protected,NA,
+13,dome_2,annemarie,12,outside,NA,exposed,NA,
+14,dome_2,annemarie,2,inside,NA,protected,NA,
+15,dome_2,annemarie,1,inside,NA,protected,NA,
+16,mushroom_2,hailey,20,NA,cave,protected,NA,
+17,mushroom_2,hailey,10,NA,,protected,branching,
+18,mushroom_2,hailey,10,NA,,exposed,branching,
+19,mushroom_2,hailey,10,NA,,protected,branching,
+20,mushroom_2,hailey,2,NA,,exposed,NA,
+21,mushroom_2,hailey,2,NA,,exposed,NA,
+22,mushroom_2,hailey,2,NA,underneath,protected,NA,
+23,mushroom_2,hailey,3,NA,underneath,protected,NA,
+24,mushroom_2,hailey,4,NA,underneath,protected,NA,
+25,mushroom_2,hailey,6,NA,,exposed,branching,
+26,mushroom_2,hailey,2,NA,,exposed,NA,
+27,mushroom_2,hailey,2,NA,,exposed,NA,
+28,mushroom_2,hailey,2,NA,,exposed,NA,
+29,mushroom_2,hailey,8,NA,,exposed,branching,
+30,mushroom_2,hailey,4,NA,,exposed,NA,
+31,mushroom_2,hailey,4,NA,underneath,protected,NA,
+32,mushroom_2,hailey,8,NA,,protected,NA,
+33,mushroom_1,annemarie,4,NA,,exposed,NA,
+34,mushroom_1,annemarie,10,NA,,exposed,NA,
+35,mushroom_1,annemarie,3,NA,,exposed,NA,
+36,mushroom_1,annemarie,7,NA,,exposed,NA,
+37,mushroom_1,annemarie,12,NA,,exposed,NA,
+38,mushroom_1,annemarie,1,NA,crevice/cave?,protected,NA,

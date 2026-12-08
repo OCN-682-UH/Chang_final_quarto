@@ -1,0 +1,345 @@
+---
+title: "Chang_FINAL_PROJECT"
+author: "Jasmine Chang"
+format:
+  html:
+    code-fold: TRUE
+    code-summary: "Show code"
+    toc: TRUE
+    toc-depth: 4
+    toc-location: right
+    toc-title: "Table of Contents"
+    fig-align: center
+warning: FALSE
+theme: 
+  dark: cosmo
+editor: visual
+---
+
+A clear question or data story. Your outputs should work together to answer a question or communicate a coherent scientific story. • A stand-alone public GitHub repository in the OCN 682 organization with the code, appropriate data, metadata, documentation, and rendered output needed to understand the project. • At least three substantive outputs that contribute to the story. Outputs may include figures, maps, tables, animations, interactive visualizations, model summaries, or reusable functions. Three minor variations of the same plot do not count as three distinct outputs. • At least one output that requires meaningful data transformation, integration, iteration, modeling, or other processing beyond simply plotting raw variables. • A reproducible workflow. Someone cloning your repository should be able to reproduce the main project output by following the README. • Publication-quality communication. Figures, tables, maps, dashboards, or other outputs should be accurate, legible, appropriately labeled, and designed for the intended audience. • Independent R coding. The project should demonstrate your own ability to write, debug, organize, and explain your code. You are not permitted to use any form of AI for your independent project.
+
+
+
+## Introduction
+
+Coral reefs are declining world wide due to rising global temperatures and other environmental stressors (Donovan et al., 2022). A critical stage in the coral life cycle is larval settlement, which also represents population bottlenecks. Following spawning, coral larvae face high mortality rates when locating suitable substrates that support settlement and metamorphosis(Turnland et al., 2025). Characteristics of these settlement habitats can influence recruitment and survival(Reichert et al., 2025), thus aiding the recovery of coral populations.
+
+Structural reef complexity is an important component of coral reef ecosystems and is often associated with greater coral cover and biodiversity (Nugraha et al., 2020). Metrics such as rugosity and fractal dimension are dimensional measures that can be used to quantify surface and structural complexity. Underwater structures designed to mimic aspects of natural reefs could provide intel to investigate how differences in form can influence coral settlement.
+
+In this project, I looked at four underwater sculptures with different shapes and designs following one year of deployment. The aim of this study was to determine whether rugosity and exposure were correlated to juvenile coral abundance and size across the four underwater sculptures. By evaluating these relationships, I hope to better understand how the physical complexity of artificial reef can influence coral recruitment, and inform the design of future restoration efforts.
+
+![coral larvae](https://upload.wikimedia.org/wikipedia/commons/3/38/Coral_Larvae.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
+
+![coral spawn](https://upload.wikimedia.org/wikipedia/commons/1/1b/Brain_coral_spawning.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
+
+```{r}
+library(raster)
+library(sf)
+library(habtools)
+library(ggplot2)
+library(plotly)
+library(gganimate)
+library(gifski)
+library(Rvcg)
+library(plyr)
+library(dplyr)
+library(tidyverse)
+library(lubridate)
+library(plotly)
+library(here)
+library(maps)
+library(mapdata)
+library(mapproj)
+library(leaflet)
+library(tidygeocoder)
+library(leafpop)
+library(knitr)
+library(kableExtra)
+library(PNWColors)
+```
+
+## Background Information
+
+Data was collected from Kāneʻohe Bay, specifically, right outside of Moku o Loʻe.
+
+```{r}
+mokuoloe <- geo("Moku o Loe", method = "osm") #locating Moku o Loʻe
+```
+
+
+
+
+
+
+
+
+
+```{r}
+#| label: fig-sample_sites
+#| echo: true
+#| fig-cap: Oʻahu algae sampling locations.
+
+leaflet(mokuoloe) |>
+  addProviderTiles(providers$Esri.WorldImagery) |> #accessing google map tiles
+  addMarkers(lng = ~long, lat = ~lat, label = ~address)
+```
+
+## Loading in Data
+
+### Initial Raw Data
+
+#### Recruit sizes
+
+```{r}
+
+raw_recruits <- read_csv(here::here("Final_project", "data", "recruit_data.csv"))
+
+```
+
+#### Orthomosaics
+
+```{r}
+sculpture1_mesh <- vcgPlyRead(here::here("Final_project", "data", "sculpture_1_model_binary.ply"))
+sculpture2_mesh <- vcgPlyRead(here::here("Final_project", "data", "sculpture2.ply"))
+sculpture3_mesh <- vcgPlyRead(here::here("Final_project", "data", "sculpture3_binary.ply"))
+sculpture4_mesh <- vcgPlyRead(here::here("Final_project", "data", "sculpture4.ply"))
+```
+
+### Cleaning up raw data
+
+Getting rid of extra columns for recruits:
+
+```{r}
+clean_recruits <- raw_recruits |>
+  select("recruit_ID", "sculpture", "size_mm", "exposure")|> # only keep these columns
+   mutate(sculpture = recode(sculpture, #rename each sculpture
+    "mushroom_2" = "sculpture1",
+    "dome_1"     = "sculpture2",
+    "mushroom_1" = "sculpture3",
+    "dome_2"     = "sculpture4"
+  ))
+
+clean_recruits
+```
+
+Combine meshes:
+
+```{r}
+meshes <- list(sculpture1_mesh, sculpture2_mesh, sculpture3_mesh, sculpture4_mesh) #combine the 4
+```
+
+## Calculations:
+
+From the uploaded meshes, calculate the surface area, volume, planar area, rugosity, height, and sphercity for each sculpture.
+
+```{r}
+# Surface area
+sa <- sapply(meshes, surface_area)
+
+# Volume
+vol <- sapply(meshes, vcgVolume)
+
+# Planar area
+pa <- sapply(meshes, planar)
+
+# Rugosity
+rugosity <- sapply(meshes, rg)
+
+# Height
+height <- sapply(meshes, hr)
+
+# Sphericity
+sph <- sapply(meshes, sphericity)
+```
+
+### Put Calculations into dataset
+
+```{r}
+# Put it all together
+mesh_data <- data.frame(
+  sculpture = paste0("sculpture", 1:4), #all 4 sculptures
+  surface_area = sa, #name columns and load in data
+  volume = vol,
+  rugosity = rugosity,
+  sphericity = sph,
+  height = height,
+  planar_area = pa
+)
+
+mesh_data
+
+```
+
+### Combine Datasets
+
+```{r}
+combine_structures <- clean_recruits |> #combine the two by matching up the sculpture column
+  left_join(mesh_data, by="sculpture")
+
+combine_structures
+```
+
+## Data Visualization
+
+### Table
+
+```{r}
+#| label: tbl-sculpture
+#| tbl-cap: "Mean and standard deviation of temperature and light in Oregon tide pools"
+
+structure_table <- mesh_data |>
+  mutate(Sculpture = parse_number(sculpture)) |>
+  select(Sculpture, surface_area, volume, rugosity, sphericity, height, planar_area) |>
+  kable(
+    col.names = c("Sculpture", "Surface Area", "Volume", "Rugosity",
+                  "Sphericity", "Height", "Planar Area")
+  ) |>
+  kable_minimal() |>
+  kable_styling(position = "center")
+  
+
+structure_table
+```
+
+## Create plots
+
+Looking at the raw data.
+
+```{r}
+#| label: fig-recruit-size
+#| fig-cap: "Recruit size (mm) of all coral recruits across the four different sculptures"
+
+recruit_size<- clean_recruits |>
+  ggplot(aes(x= sculpture, y = size_mm)) + 
+  geom_point(size = 7, alpha = 0.5)+ # increase transparency so you can see points better
+  labs(x= "Structure Type", y = "Size (mm)")+ 
+  theme_classic()
+
+ggplotly(recruit_size)
+
+ggsave(here("Final_project", "outputs", "recruit_size.png"))
+```
+
+Correlation between exposure?
+
+```{r}
+#| label: fig-recruit-exposure
+#| fig-cap: "Recruit size (mm) of all coral recruits in exposed vs protected areas of the sculpture"
+
+recruit_exposure<- clean_recruits |>
+  ggplot(aes(x= exposure, y = size_mm)) +
+  geom_point(size = 7, alpha = 0.5)+
+  labs(x= "Exposure", y = "Size (mm)")+
+  theme_classic()
+
+ggplotly(recruit_exposure)
+ggsave(here("Final_project", "outputs", "recruit_exposure.png"))
+
+```
+
+```{r}
+#| label: fig-recruit-rugosity
+#| fig-cap: "Recruit size (mm) of all coral recruits compared the different rugosity values of the sculptures"
+
+recruit_rugosity <- combine_structures |>
+  ggplot(aes(x= rugosity, y = size_mm)) +
+  geom_point(size = 7, alpha = 0.5)+
+  labs(x= "Rugosity", y = "Size (mm)")+
+  theme_classic()
+
+ggplotly(recruit_rugosity)
+ggsave(here("Final_project", "outputs", "recruit_rugosity.png"))
+
+```
+
+### Create Plot Function
+
+Comparing recruit size vs exposure per sculpture
+
+```{r}
+
+plot_exposure <- function(data = clean_recruits, sculpture_name) {
+  df <- data |> filter(sculpture == sculpture_name)
+
+  pal <- pnw_palette("Lake", 2, type = "discrete") # specific color palette **aesthetic**
+
+  ggplot(df, aes(x = exposure, y = size_mm, fill = exposure, color = exposure)) +
+    geom_boxplot(alpha = 0.4) +
+    geom_jitter(width = 0.15, size = 2) +
+    scale_fill_manual(values = pal, guide = "none") +
+    scale_color_manual(values = pal, guide = "none") +
+    labs(
+      title = sculpture_name,
+      x = "Exposure",
+      y = "Recruit size (mm)"
+    ) +
+    theme_bw()
+}
+```
+
+```{r}
+#| label: fig-plot-exposure
+#| fig-cap: "Recruit size (mm) of all coral recruits in exposed vs protected areas of the sculpture 1(rugosity = 7.059) "
+
+plot_exposure(sculpture_name = "sculpture1")
+```
+
+```{r}
+#| label: fig-plot-exposure2
+#| fig-cap: "Recruit size (mm) of all coral recruits in exposed vs protected areas of the sculpture 2(rugosity = 3.639) "
+
+
+plot_exposure(sculpture_name = "sculpture2")
+```
+
+```{r}
+exposure_animate <- ggplot(combine_structures,
+                    aes(x = rugosity, y = size_mm,
+                        color = exposure, group = sculpture)) +
+  geom_point(size = 8) +
+  labs(x = "Rugosity", y = "Recruit Size (mm)",
+       title = "Recruits: {closest_state}") +
+  scale_color_manual("Exposure", values = pnw_palette("Lake", 2)) + #pretty colors again
+  theme_bw() +
+  transition_states(exposure, transition_length = 3, state_length = 2) + # transition wait time
+  ease_aes("linear")
+
+animate(exposure_animate)
+
+anim_save(here("Final_project", "outputs", "exposure_animate.gif"), animation = exposure_animate)
+```
+
+```{r}
+#| label: fig-fun
+#| fig-cap: "Correlation between rugosity and height of recruits accross all 4 sculptures displayed by total number of recruits "
+
+sculpture_exposure <- combine_structures |>
+  group_by(sculpture, rugosity, height, exposure) |> # splits the data into groups
+  summarise(n = n(), .groups = "drop") # counts the total number of recruits for each sculpture
+
+fun <- ggplot(sculpture_exposure,
+       aes(x = rugosity, y = height, size = n, color = exposure)) +
+  geom_point(alpha = 0.8) +
+  labs(x= "Rugosity", y = "Height (mm)")+
+  scale_color_manual("Exposure",
+                     values = pnw_palette("Lake", 2)) +
+  scale_size("Recruits", range = c(5, 15)) +
+  theme_bw()
+
+ggplotly(fun)
+```
+
+
+## Discussion
+
+I found that sculptures 1 and 3 tended to have larger juvenile coral recruits, while sculptures 2 and 4 tended to have smaller coral recruits (Figure 1). This finding could be due to the mushroom-shaped sculptures displaying higher average rugosity and fractal dimension (Table 1). Since rugosity and fractal dimension are indicators of habitat complexity, juvenile recruits may prefer to settle on artificial reef sculptures with higher rugosity and fractal dimension because they are more protected from mortality pressures such as predation, wave energy, etc. Recruits that settle on sculptures with higher complexity measures may therefore have greater survival success during this critical development stage and are able to grow larger. However, we also found that juvenile recruit abundance did not display a perceptible pattern across sculpture type. While mushroom-shaped sculpture 3 had the highest amount of recruits, dome-shaped sculpture 2 had the second highest recruit abundance (Figure 2). Mushroom- shaped sculpture 1 had third highest recruit abundance, and dome-shaped sculpture 4 had the lowest recruit abundance. Therefore, more data is needed to determine the relationship between sculpture complexity and juvenile recruit abundance. Juvenile recruits with smaller body size tended to be found on protected sculpture surfaces (Figure \_). This finding indicates that during settlement, coral larvae prefer to settle on substrate that is shielded from mortality pressures, such as in crevices or under overhangs. However, settling on protected surfaces may have a trade-off with light availability. Recruits on exposed surfaces had larger body size on average, so larvae that settle on exposed surfaces may be able to grow larger due to the increased light availability despite exposed surfaces posing greater mortality risks.
+
+## References
+
+Donovan, M. K., Alves, C., Burns, J., Drury, C., Meier, O. W., Ritson-Williams, R., Cunning, R., Dunn, R. P., Goodbody-Gringley, G., Henderson, L. M., Knapp, I. S., Levy, J., Logan, C. A., Mudge, L., Sullivan, C., Gates, R. D., & Asner, G. P. 2022. From polyps to pixels: Understanding coral reef resilience to local and global change across scales. Landscape Ecology, 38(3), 737–752.
+
+Nugraha, W.A., Mubarak, F., Husaini, E., Evendi, H. 2020. The Correlation of Coral Reef Cover and Rugosity with Coral Reef Fish Density in East Java Waters. Jurnal Ilmiah Perikanan Dan Kelautan \[Surabaya\], 12(1), 131–39.
+
+Reichert, J., Hendrikje, J., Rottmueller, M., Nims, A.D., Rova, L.H., Drury, C., Madin, J.2026. Cylindrical, Pylon-like Structures with Helix Recesses Enhance Coral Larval Recruitment.” Ecological Engineering, 226(107912). h
+
+Turnlund, A. C., O’Brien, P. A., Rix, L., Webster, N., Lurgi, M., & Vanwonterghem, I. 2025. Understanding the role of micro-organisms in the settlement of coral larvae through community ecology. Marine Biology, 172(3).

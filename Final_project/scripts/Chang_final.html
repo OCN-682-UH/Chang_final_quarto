@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jasmine Chang">
+
+<title>Chang_FINAL_PROJECT</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Chang_final_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Chang_final_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Chang_final_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Chang_final_files/libs/quarto-html/popper.min.js"></script>
+<script src="Chang_final_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Chang_final_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Chang_final_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Chang_final_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="Chang_final_files/libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="Chang_final_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="Chang_final_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Chang_final_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Chang_final_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="Chang_final_files/libs/bootstrap/bootstrap-dark-315d6aab86e8574448027243d3b57604.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="Chang_final_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="Chang_final_files/libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="Chang_final_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="Chang_final_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="Chang_final_files/libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="Chang_final_files/libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="Chang_final_files/libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="Chang_final_files/libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="Chang_final_files/libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="Chang_final_files/libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="Chang_final_files/libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<script src="Chang_final_files/libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="Chang_final_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+<script src="Chang_final_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="Chang_final_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<script src="Chang_final_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="Chang_final_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="Chang_final_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="Chang_final_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="Chang_final_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="Chang_final_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+</head>
+
+<body class="quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of Contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#background-information" id="toc-background-information" class="nav-link" data-scroll-target="#background-information">Background Information</a></li>
+  <li><a href="#loading-in-data" id="toc-loading-in-data" class="nav-link" data-scroll-target="#loading-in-data">Loading in Data</a>
+  <ul>
+  <li><a href="#initial-raw-data" id="toc-initial-raw-data" class="nav-link" data-scroll-target="#initial-raw-data">Initial Raw Data</a>
+  <ul class="collapse">
+  <li><a href="#recruit-sizes" id="toc-recruit-sizes" class="nav-link" data-scroll-target="#recruit-sizes">Recruit sizes</a></li>
+  <li><a href="#orthomosaics" id="toc-orthomosaics" class="nav-link" data-scroll-target="#orthomosaics">Orthomosaics</a></li>
+  </ul></li>
+  <li><a href="#cleaning-up-raw-data" id="toc-cleaning-up-raw-data" class="nav-link" data-scroll-target="#cleaning-up-raw-data">Cleaning up raw data</a></li>
+  </ul></li>
+  <li><a href="#calculations" id="toc-calculations" class="nav-link" data-scroll-target="#calculations">Calculations:</a>
+  <ul>
+  <li><a href="#put-calculations-into-dataset" id="toc-put-calculations-into-dataset" class="nav-link" data-scroll-target="#put-calculations-into-dataset">Put Calculations into dataset</a></li>
+  <li><a href="#combine-datasets" id="toc-combine-datasets" class="nav-link" data-scroll-target="#combine-datasets">Combine Datasets</a></li>
+  </ul></li>
+  <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization">Data Visualization</a>
+  <ul>
+  <li><a href="#table" id="toc-table" class="nav-link" data-scroll-target="#table">Table</a></li>
+  </ul></li>
+  <li><a href="#create-plots" id="toc-create-plots" class="nav-link" data-scroll-target="#create-plots">Create plots</a>
+  <ul>
+  <li><a href="#create-plot-function" id="toc-create-plot-function" class="nav-link" data-scroll-target="#create-plot-function">Create Plot Function</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Chang_FINAL_PROJECT</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jasmine Chang </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A clear question or data story. Your outputs should work together to answer a question or communicate a coherent scientific story. • A stand-alone public GitHub repository in the OCN 682 organization with the code, appropriate data, metadata, documentation, and rendered output needed to understand the project. • At least three substantive outputs that contribute to the story. Outputs may include figures, maps, tables, animations, interactive visualizations, model summaries, or reusable functions. Three minor variations of the same plot do not count as three distinct outputs. • At least one output that requires meaningful data transformation, integration, iteration, modeling, or other processing beyond simply plotting raw variables. • A reproducible workflow. Someone cloning your repository should be able to reproduce the main project output by following the README. • Publication-quality communication. Figures, tables, maps, dashboards, or other outputs should be accurate, legible, appropriately labeled, and designed for the intended audience. • Independent R coding. The project should demonstrate your own ability to write, debug, organize, and explain your code. You are not permitted to use any form of AI for your independent project.</p>
+<p>Final presentation Your 8–10 minute presentation should: • briefly introduce the dataset and why it is interesting • state the question(s) or story you intended to address • explain the major steps in your reproducible workflow • show and interpret the most important outputs • identify at least one challenge, decision, or lesson from the analysis • stay within the required time and be prepared to answer questions Your presentation format does not need to be the same as your project format. For example, a student who builds a dashboard or Shiny app may use slides for the talk and briefly demonstrate the interactive product.</p>
+<p>Things I want to add: plot function Saving multiple plots at once?</p>
+<p>One really cool figure</p>
+<p>A photo</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Coral reefs are declining world wide due to rising global temperatures and other environmental stressors (Donovan et al., 2022). A critical stage in the coral life cycle is larval settlement, which also represents population bottlenecks. Following spawning, coral larvae face high mortality rates when locating suitable substrates that support settlement and metamorphosis(Turnland et al., 2025). Characteristics of these settlement habitats can influence recruitment and survival(Reichert et al., 2025), thus aiding the recovery of coral populations.</p>
+<p>Structural reef complexity is an important component of coral reef ecosystems and is often associated with greater coral cover and biodiversity (Nugraha et al., 2020). Metrics such as rugosity and fractal dimension are dimensional measures that can be used to quantify surface and structural complexity. Underwater structures designed to mimic aspects of natural reefs could provide intel to investigate how differences in form can influence coral settlement.</p>
+<p>In this project, I looked at four underwater sculptures with different shapes and designs following one year of deployment. The aim of this study was to determine whether rugosity and exposure were correlated to juvenile coral abundance and size across the four underwater sculptures. By evaluating these relationships, I hope to better understand how the physical complexity of artificial reef can influence coral recruitment, and inform the design of future restoration efforts.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Coral_Larvae.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" class="img-fluid figure-img"></p>
+<figcaption>coral larvae</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Brain_coral_spawning.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" class="img-fluid figure-img"></p>
+<figcaption>coral spawn</figcaption>
+</figure>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(raster)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(habtools)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gganimate)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gifski)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(Rvcg)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plyr)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(maps)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mapdata)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mapproj)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidygeocoder)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leafpop)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PNWColors)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="background-information" class="level2">
+<h2 class="anchored" data-anchor-id="background-information">Background Information</h2>
+<p>Data was collected from Kāneʻohe Bay, specifically, right outside of Moku o Loʻe.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">geo</span>(<span class="st">"Moku o Loe"</span>, <span class="at">method =</span> <span class="st">"osm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  address      lat  long
+  &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;
+1 Moku o Loe  21.4 -158.</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mokuoloe <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">place =</span> <span class="st">"Moku o Loʻe (Coconut Island)"</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">lat   =</span> <span class="fl">21.433</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">long  =</span> <span class="sc">-</span><span class="fl">157.792</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leaflet</span>(mokuoloe) <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">addProviderTiles</span>(providers<span class="sc">$</span>Esri.WorldImagery) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">addMarkers</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">lng =</span> <span class="sc">~</span>long, <span class="at">lat =</span> <span class="sc">~</span>lat,   <span class="co"># tidygeocoder always returns 'lat' and 'long'</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="sc">~</span>place)            <span class="co"># hover to see place name</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-sample_sites" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sample_sites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-9a7c33223d05ae9beac2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-9a7c33223d05ae9beac2">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldImagery",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addMarkers","args":[21.433,-157.792,null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},null,null,null,null,"Moku o Loʻe (Coconut Island)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[21.433,21.433],"lng":[-157.792,-157.792]}},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sample_sites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Oʻahu algae sampling locations.
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="loading-in-data" class="level2">
+<h2 class="anchored" data-anchor-id="loading-in-data">Loading in Data</h2>
+<section id="initial-raw-data" class="level3">
+<h3 class="anchored" data-anchor-id="initial-raw-data">Initial Raw Data</h3>
+<section id="recruit-sizes" class="level4">
+<h4 class="anchored" data-anchor-id="recruit-sizes">Recruit sizes</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>raw_recruits <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Final_project"</span>, <span class="st">"data"</span>, <span class="st">"recruit_data.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="orthomosaics" class="level4">
+<h4 class="anchored" data-anchor-id="orthomosaics">Orthomosaics</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sculpture1_mesh <span class="ot">&lt;-</span> <span class="fu">vcgPlyRead</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Final_project"</span>, <span class="st">"data"</span>, <span class="st">"sculpture_1_model_binary.ply"</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sculpture2_mesh <span class="ot">&lt;-</span> <span class="fu">vcgPlyRead</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Final_project"</span>, <span class="st">"data"</span>, <span class="st">"sculpture2.ply"</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sculpture3_mesh <span class="ot">&lt;-</span> <span class="fu">vcgPlyRead</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Final_project"</span>, <span class="st">"data"</span>, <span class="st">"sculpture3_binary.ply"</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>sculpture4_mesh <span class="ot">&lt;-</span> <span class="fu">vcgPlyRead</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Final_project"</span>, <span class="st">"data"</span>, <span class="st">"sculpture4.ply"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Removed 0 duplicate 0 unreferenced vertices and 7 duplicate faces</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="cleaning-up-raw-data" class="level3">
+<h3 class="anchored" data-anchor-id="cleaning-up-raw-data">Cleaning up raw data</h3>
+<p>Getting rid of extra columns for recruits:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>clean_recruits <span class="ot">&lt;-</span> raw_recruits <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="st">"recruit_ID"</span>, <span class="st">"sculpture"</span>, <span class="st">"size_mm"</span>, <span class="st">"exposure"</span>)<span class="sc">|&gt;</span> <span class="co"># only keep these columns</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">sculpture =</span> <span class="fu">recode</span>(sculpture, <span class="co">#rename each sculpture</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mushroom_2"</span> <span class="ot">=</span> <span class="st">"sculpture1"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dome_1"</span>     <span class="ot">=</span> <span class="st">"sculpture2"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mushroom_1"</span> <span class="ot">=</span> <span class="st">"sculpture3"</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dome_2"</span>     <span class="ot">=</span> <span class="st">"sculpture4"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>clean_recruits</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 38 × 4
+   recruit_ID sculpture  size_mm exposure 
+        &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;    
+ 1          1 sculpture2       8 exposed  
+ 2          2 sculpture2       3 protected
+ 3          3 sculpture2       3 protected
+ 4          4 sculpture2       3 protected
+ 5          5 sculpture2       3 protected
+ 6          6 sculpture2       2 protected
+ 7          7 sculpture2       2 protected
+ 8          8 sculpture2       2 protected
+ 9          9 sculpture2       5 protected
+10         10 sculpture2       5 protected
+# ℹ 28 more rows</code></pre>
+</div>
+</div>
+<p>Combine meshes:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>meshes <span class="ot">&lt;-</span> <span class="fu">list</span>(sculpture1_mesh, sculpture2_mesh, sculpture3_mesh, sculpture4_mesh) <span class="co">#combine the 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="calculations" class="level2">
+<h2 class="anchored" data-anchor-id="calculations">Calculations:</h2>
+<p>From the uploaded meshes, calculate the surface area, volume, planar area, rugosity, height, and sphercity for each sculpture.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Surface area</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sa <span class="ot">&lt;-</span> <span class="fu">sapply</span>(meshes, surface_area)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Volume</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>vol <span class="ot">&lt;-</span> <span class="fu">sapply</span>(meshes, vcgVolume)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Planar area</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>pa <span class="ot">&lt;-</span> <span class="fu">sapply</span>(meshes, planar)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Rugosity</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>rugosity <span class="ot">&lt;-</span> <span class="fu">sapply</span>(meshes, rg)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Height</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>height <span class="ot">&lt;-</span> <span class="fu">sapply</span>(meshes, hr)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Sphericity</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>sph <span class="ot">&lt;-</span> <span class="fu">sapply</span>(meshes, sphericity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="put-calculations-into-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="put-calculations-into-dataset">Put Calculations into dataset</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Put it all together</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>mesh_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sculpture =</span> <span class="fu">paste0</span>(<span class="st">"sculpture"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>), <span class="co">#all 4 sculptures</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">surface_area =</span> sa, <span class="co">#name columns and load in data</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">volume =</span> vol,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">rugosity =</span> rugosity,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">sphericity =</span> sph,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> height,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">planar_area =</span> pa</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>mesh_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   sculpture surface_area      volume rugosity sphericity    height planar_area
+1 sculpture1    0.3866102 0.003964331 7.058748  0.3133219 0.3244902  0.05477036
+2 sculpture2    0.1661113 0.003750097 3.639104  0.7027162 0.1970285  0.04564621
+3 sculpture3    0.2459060 0.002234554 4.257074  0.3361313 0.2002749  0.05776408
+4 sculpture4    0.1351759 0.002389552 4.174159  0.6394339 0.1671709  0.03238399</code></pre>
+</div>
+</div>
+</section>
+<section id="combine-datasets" class="level3">
+<h3 class="anchored" data-anchor-id="combine-datasets">Combine Datasets</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>combine_structures <span class="ot">&lt;-</span> clean_recruits <span class="sc">|&gt;</span> <span class="co">#combine the two by matching up the sculpture column</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(mesh_data, <span class="at">by=</span><span class="st">"sculpture"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>combine_structures</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 38 × 10
+   recruit_ID sculpture  size_mm exposure  surface_area  volume rugosity
+        &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;
+ 1          1 sculpture2       8 exposed          0.166 0.00375     3.64
+ 2          2 sculpture2       3 protected        0.166 0.00375     3.64
+ 3          3 sculpture2       3 protected        0.166 0.00375     3.64
+ 4          4 sculpture2       3 protected        0.166 0.00375     3.64
+ 5          5 sculpture2       3 protected        0.166 0.00375     3.64
+ 6          6 sculpture2       2 protected        0.166 0.00375     3.64
+ 7          7 sculpture2       2 protected        0.166 0.00375     3.64
+ 8          8 sculpture2       2 protected        0.166 0.00375     3.64
+ 9          9 sculpture2       5 protected        0.166 0.00375     3.64
+10         10 sculpture2       5 protected        0.166 0.00375     3.64
+# ℹ 28 more rows
+# ℹ 3 more variables: sphericity &lt;dbl&gt;, height &lt;dbl&gt;, planar_area &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="data-visualization" class="level2">
+<h2 class="anchored" data-anchor-id="data-visualization">Data Visualization</h2>
+<section id="table" class="level3">
+<h3 class="anchored" data-anchor-id="table">Table</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>structure_table <span class="ot">&lt;-</span> mesh_data <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sculpture =</span> <span class="fu">parse_number</span>(sculpture)) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Sculpture, surface_area, volume, rugosity, sphericity, height, planar_area) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sculpture"</span>, <span class="st">"Surface Area"</span>, <span class="st">"Volume"</span>, <span class="st">"Rugosity"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Sphericity"</span>, <span class="st">"Height"</span>, <span class="st">"Planar Area"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_minimal</span>() <span class="sc">|&gt;</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">position =</span> <span class="st">"center"</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>structure_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-sculpture" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sculpture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Mean and standard deviation of temperature and light in Oregon tide pools
+</figcaption>
+<div aria-describedby="tbl-sculpture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="lightable-minimal table cell caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">Sculpture</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Surface Area</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Volume</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Rugosity</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Sphericity</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Height</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Planar Area</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.3866102</td>
+<td style="text-align: right;">0.0039643</td>
+<td style="text-align: right;">7.058748</td>
+<td style="text-align: right;">0.3133219</td>
+<td style="text-align: right;">0.3244902</td>
+<td style="text-align: right;">0.0547704</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.1661113</td>
+<td style="text-align: right;">0.0037501</td>
+<td style="text-align: right;">3.639104</td>
+<td style="text-align: right;">0.7027162</td>
+<td style="text-align: right;">0.1970285</td>
+<td style="text-align: right;">0.0456462</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.2459060</td>
+<td style="text-align: right;">0.0022346</td>
+<td style="text-align: right;">4.257074</td>
+<td style="text-align: right;">0.3361313</td>
+<td style="text-align: right;">0.2002749</td>
+<td style="text-align: right;">0.0577641</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.1351759</td>
+<td style="text-align: right;">0.0023896</td>
+<td style="text-align: right;">4.174159</td>
+<td style="text-align: right;">0.6394339</td>
+<td style="text-align: right;">0.1671709</td>
+<td style="text-align: right;">0.0323840</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="create-plots" class="level2">
+<h2 class="anchored" data-anchor-id="create-plots">Create plots</h2>
+<p>Looking at the raw data.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>recruit_size<span class="ot">&lt;-</span> clean_recruits <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span> sculpture, <span class="at">y =</span> size_mm)) <span class="sc">+</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> .<span class="dv">2</span>, <span class="at">seed =</span> <span class="dv">0</span>),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">7</span>, <span class="at">alpha =</span> .<span class="dv">5</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Structure Type"</span>, <span class="at">y =</span> <span class="st">"Size (mm)"</span>)<span class="sc">+</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(recruit_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-recruit-size" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-recruit-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-e1b4048078a783c2e86b" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-e1b4048078a783c2e86b">{"x":{"data":[{"x":[2.1586788800545036,1.90620346525684,1.948849559854716,2.0291413453407587,2.1632831159979107,1.8806727724149823,2.1593558739870788,2.1778701074421405,2.0643191169947386,2.0516456175595521,3.824714508187026,3.8823898299597204,3.8706227010115981,4.0748091386631131,3.9536414872854948,1.1079365679994226,0.99907969683408737,1.0870474033057689,1.1967624379321933,0.95201407177373765,1.1109780885279179,1.1738820924423634,0.88485700851306315,1.0606695064343512,0.85022203838452692,0.90688826749101281,0.95444563701748852,0.80535613326355815,0.95295518282800917,1.147876338288188,0.93613959867507224,0.99283204618841414,3.0398263301700355,2.9974165228195488,2.8744870405644178,3.1309493274427949,3.0673866952769457,3.1176959442906083],"y":[7.6863549007102847,3.1789687568321825,2.9290195437148214,3.2567570352926851,3.1176481550559401,2.2263462098315356,2.0424290493130686,2.0237756641581655,5.2314849853515621,4.6186649618670348,9.9817840520292513,2.1858509909361601,12.15418524518609,1.9820956977084279,1.2889675814658403,19.950477685779333,9.7958378216251738,9.6565432377159599,9.6795729281380769,1.8530173657462001,2.0149074105545877,2.1296040611341596,2.925464149750769,4.330300739407539,5.8348826982080935,1.9672525810077786,1.865915739350021,2.1206963736563922,7.8064134245738384,3.9828361986204981,4.2130485365167258,7.6673975314944984,4.3002570640295747,9.8712583502754576,3.2715522801503538,6.8773467913269997,11.867019944638013,0.98108099605888133],"text":["sculpture: sculpture2<br />size_mm:  8","sculpture: sculpture2<br />size_mm:  3","sculpture: sculpture2<br />size_mm:  3","sculpture: sculpture2<br />size_mm:  3","sculpture: sculpture2<br />size_mm:  3","sculpture: sculpture2<br />size_mm:  2","sculpture: sculpture2<br />size_mm:  2","sculpture: sculpture2<br />size_mm:  2","sculpture: sculpture2<br />size_mm:  5","sculpture: sculpture2<br />size_mm:  5","sculpture: sculpture4<br />size_mm: 10","sculpture: sculpture4<br />size_mm:  2","sculpture: sculpture4<br />size_mm: 12","sculpture: sculpture4<br />size_mm:  2","sculpture: sculpture4<br />size_mm:  1","sculpture: sculpture1<br />size_mm: 20","sculpture: sculpture1<br />size_mm: 10","sculpture: sculpture1<br />size_mm: 10","sculpture: sculpture1<br />size_mm: 10","sculpture: sculpture1<br />size_mm:  2","sculpture: sculpture1<br />size_mm:  2","sculpture: sculpture1<br />size_mm:  2","sculpture: sculpture1<br />size_mm:  3","sculpture: sculpture1<br />size_mm:  4","sculpture: sculpture1<br />size_mm:  6","sculpture: sculpture1<br />size_mm:  2","sculpture: sculpture1<br />size_mm:  2","sculpture: sculpture1<br />size_mm:  2","sculpture: sculpture1<br />size_mm:  8","sculpture: sculpture1<br />size_mm:  4","sculpture: sculpture1<br />size_mm:  4","sculpture: sculpture1<br />size_mm:  8","sculpture: sculpture3<br />size_mm:  4","sculpture: sculpture3<br />size_mm: 10","sculpture: sculpture3<br />size_mm:  3","sculpture: sculpture3<br />size_mm:  7","sculpture: sculpture3<br />size_mm: 12","sculpture: sculpture3<br />size_mm:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":0.5,"size":26.45669291338583,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,4.5999999999999996],"tickmode":"array","ticktext":["sculpture1","sculpture2","sculpture3","sculpture4"],"tickvals":[1,2,3,4],"categoryorder":"array","categoryarray":["sculpture1","sculpture2","sculpture3","sculpture4"],"nticks":null,"ticks":"outside","tickcolor":"rgba(0,0,0,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":true,"linecolor":"rgba(0,0,0,1)","linewidth":0.66417600664176002,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"Structure Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.032611161572858705,20.898947520265356],"tickmode":"array","ticktext":["5","10","15","20"],"tickvals":[5,10,15,20],"categoryorder":"array","categoryarray":["5","10","15","20"],"nticks":null,"ticks":"outside","tickcolor":"rgba(0,0,0,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":true,"linecolor":"rgba(0,0,0,1)","linewidth":0.66417600664176002,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"Size (mm)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"152f656e5cca6":{"x":{},"y":{},"type":"scatter"}},"cur_data":"152f656e5cca6","visdat":{"152f656e5cca6":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recruit-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Recruit size (mm) of all coral recruits across the four different sculptures
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Correlation between exposure?</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>recruit_exposure<span class="ot">&lt;-</span> clean_recruits <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span> exposure, <span class="at">y =</span> size_mm)) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> .<span class="dv">2</span>, <span class="at">seed =</span> <span class="dv">0</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">7</span>, <span class="at">alpha =</span> .<span class="dv">5</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Exposure"</span>, <span class="at">y =</span> <span class="st">"Size (mm)"</span>)<span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(recruit_exposure)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-recruit-exposure" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-recruit-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-3b592d408cd597d48dd9" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3b592d408cd597d48dd9">{"x":{"data":[{"x":[1.1586788800545036,1.90620346525684,1.948849559854716,2.0291413453407587,2.1632831159979107,1.8806727724149823,2.1593558739870788,2.1778701074421405,2.0643191169947386,2.0516456175595521,0.82471450818702574,1.8823898299597204,0.87062270101159811,2.0748091386631131,1.9536414872854948,2.1079365679994226,1.9990796968340874,1.0870474033057689,2.1967624379321933,0.95201407177373765,1.1109780885279179,2.1738820924423634,1.8848570085130631,2.0606695064343512,0.85022203838452692,0.90688826749101281,0.95444563701748852,0.80535613326355815,0.95295518282800917,1.147876338288188,1.9361395986750722,1.9928320461884141,1.0398263301700355,0.99741652281954885,0.87448704056441784,1.1309493274427951,1.0673866952769457,2.1176959442906083],"y":[7.6863549007102847,3.1789687568321825,2.9290195437148214,3.2567570352926851,3.1176481550559401,2.2263462098315356,2.0424290493130686,2.0237756641581655,5.2314849853515621,4.6186649618670348,9.9817840520292513,2.1858509909361601,12.15418524518609,1.9820956977084279,1.2889675814658403,19.950477685779333,9.7958378216251738,9.6565432377159599,9.6795729281380769,1.8530173657462001,2.0149074105545877,2.1296040611341596,2.925464149750769,4.330300739407539,5.8348826982080935,1.9672525810077786,1.865915739350021,2.1206963736563922,7.8064134245738384,3.9828361986204981,4.2130485365167258,7.6673975314944984,4.3002570640295747,9.8712583502754576,3.2715522801503538,6.8773467913269997,11.867019944638013,0.98108099605888133],"text":["exposure: exposed<br />size_mm:  8","exposure: protected<br />size_mm:  3","exposure: protected<br />size_mm:  3","exposure: protected<br />size_mm:  3","exposure: protected<br />size_mm:  3","exposure: protected<br />size_mm:  2","exposure: protected<br />size_mm:  2","exposure: protected<br />size_mm:  2","exposure: protected<br />size_mm:  5","exposure: protected<br />size_mm:  5","exposure: exposed<br />size_mm: 10","exposure: protected<br />size_mm:  2","exposure: exposed<br />size_mm: 12","exposure: protected<br />size_mm:  2","exposure: protected<br />size_mm:  1","exposure: protected<br />size_mm: 20","exposure: protected<br />size_mm: 10","exposure: exposed<br />size_mm: 10","exposure: protected<br />size_mm: 10","exposure: exposed<br />size_mm:  2","exposure: exposed<br />size_mm:  2","exposure: protected<br />size_mm:  2","exposure: protected<br />size_mm:  3","exposure: protected<br />size_mm:  4","exposure: exposed<br />size_mm:  6","exposure: exposed<br />size_mm:  2","exposure: exposed<br />size_mm:  2","exposure: exposed<br />size_mm:  2","exposure: exposed<br />size_mm:  8","exposure: exposed<br />size_mm:  4","exposure: protected<br />size_mm:  4","exposure: protected<br />size_mm:  8","exposure: exposed<br />size_mm:  4","exposure: exposed<br />size_mm: 10","exposure: exposed<br />size_mm:  3","exposure: exposed<br />size_mm:  7","exposure: exposed<br />size_mm: 12","exposure: protected<br />size_mm:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":0.5,"size":26.45669291338583,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,2.6000000000000001],"tickmode":"array","ticktext":["exposed","protected"],"tickvals":[1,2],"categoryorder":"array","categoryarray":["exposed","protected"],"nticks":null,"ticks":"outside","tickcolor":"rgba(0,0,0,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":true,"linecolor":"rgba(0,0,0,1)","linewidth":0.66417600664176002,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"Exposure","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.032611161572858705,20.898947520265356],"tickmode":"array","ticktext":["5","10","15","20"],"tickvals":[5,10,15,20],"categoryorder":"array","categoryarray":["5","10","15","20"],"nticks":null,"ticks":"outside","tickcolor":"rgba(0,0,0,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":true,"linecolor":"rgba(0,0,0,1)","linewidth":0.66417600664176002,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"Size (mm)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"152f6580e6b91":{"x":{},"y":{},"type":"scatter"}},"cur_data":"152f6580e6b91","visdat":{"152f6580e6b91":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recruit-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Recruit size (mm) of all coral recruits in exposed vs protected areas of the sculpture
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>recruit_rugosity <span class="ot">&lt;-</span> combine_structures <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span> rugosity, <span class="at">y =</span> size_mm)) <span class="sc">+</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> .<span class="dv">2</span>, <span class="at">seed =</span> <span class="dv">0</span>),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">7</span>, <span class="at">alpha =</span> .<span class="dv">5</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Rugosity"</span>, <span class="at">y =</span> <span class="st">"Size (mm)"</span>)<span class="sc">+</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(recruit_rugosity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-recruit-rugosity" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-recruit-rugosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-d929e402612e3ba70fd6" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-d929e402612e3ba70fd6">{"x":{"data":[{"x":[3.7977830635443266,3.5453076487466628,3.587953743344539,3.6682455288305817,3.8023872994877337,3.5197769559048053,3.7984600574769019,3.8169742909319635,3.7034233004845616,3.6907498010493751,3.9988739129648536,4.056549234737548,4.0447821057894258,4.2489685434409408,4.1278008920633225,7.1666845179194887,7.0578276467541539,7.1457953532258358,7.2555103878522598,7.0107620216938038,7.1697260384479842,7.2326300423624303,6.9436049584331299,7.1194174563544177,6.9089699883045936,6.9656362174110793,7.0131935869375548,6.8641040831836246,7.0117031327480754,7.2066242882082543,6.9948875485951385,7.0515799961084804,4.2969002047844693,4.2544903974339832,4.1315609151788522,4.3880232020572292,4.3244605698913805,4.3747698189050421],"y":[7.6863549007102847,3.1789687568321825,2.9290195437148214,3.2567570352926851,3.1176481550559401,2.2263462098315356,2.0424290493130686,2.0237756641581655,5.2314849853515621,4.6186649618670348,9.9817840520292513,2.1858509909361601,12.15418524518609,1.9820956977084279,1.2889675814658403,19.950477685779333,9.7958378216251738,9.6565432377159599,9.6795729281380769,1.8530173657462001,2.0149074105545877,2.1296040611341596,2.925464149750769,4.330300739407539,5.8348826982080935,1.9672525810077786,1.865915739350021,2.1206963736563922,7.8064134245738384,3.9828361986204981,4.2130485365167258,7.6673975314944984,4.3002570640295747,9.8712583502754576,3.2715522801503538,6.8773467913269997,11.867019944638013,0.98108099605888133],"text":["rugosity: 3.639104<br />size_mm:  8","rugosity: 3.639104<br />size_mm:  3","rugosity: 3.639104<br />size_mm:  3","rugosity: 3.639104<br />size_mm:  3","rugosity: 3.639104<br />size_mm:  3","rugosity: 3.639104<br />size_mm:  2","rugosity: 3.639104<br />size_mm:  2","rugosity: 3.639104<br />size_mm:  2","rugosity: 3.639104<br />size_mm:  5","rugosity: 3.639104<br />size_mm:  5","rugosity: 4.174159<br />size_mm: 10","rugosity: 4.174159<br />size_mm:  2","rugosity: 4.174159<br />size_mm: 12","rugosity: 4.174159<br />size_mm:  2","rugosity: 4.174159<br />size_mm:  1","rugosity: 7.058748<br />size_mm: 20","rugosity: 7.058748<br />size_mm: 10","rugosity: 7.058748<br />size_mm: 10","rugosity: 7.058748<br />size_mm: 10","rugosity: 7.058748<br />size_mm:  2","rugosity: 7.058748<br />size_mm:  2","rugosity: 7.058748<br />size_mm:  2","rugosity: 7.058748<br />size_mm:  3","rugosity: 7.058748<br />size_mm:  4","rugosity: 7.058748<br />size_mm:  6","rugosity: 7.058748<br />size_mm:  2","rugosity: 7.058748<br />size_mm:  2","rugosity: 7.058748<br />size_mm:  2","rugosity: 7.058748<br />size_mm:  8","rugosity: 7.058748<br />size_mm:  4","rugosity: 7.058748<br />size_mm:  4","rugosity: 7.058748<br />size_mm:  8","rugosity: 4.257074<br />size_mm:  4","rugosity: 4.257074<br />size_mm: 10","rugosity: 4.257074<br />size_mm:  3","rugosity: 4.257074<br />size_mm:  7","rugosity: 4.257074<br />size_mm: 12","rugosity: 4.257074<br />size_mm:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":0.5,"size":26.45669291338583,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[3.3329902843074324,7.4422970594496327],"tickmode":"array","ticktext":["4","5","6","7"],"tickvals":[4,5,6,7],"categoryorder":"array","categoryarray":["4","5","6","7"],"nticks":null,"ticks":"outside","tickcolor":"rgba(0,0,0,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":true,"linecolor":"rgba(0,0,0,1)","linewidth":0.66417600664176002,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"Rugosity","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.032611161572858705,20.898947520265356],"tickmode":"array","ticktext":["5","10","15","20"],"tickvals":[5,10,15,20],"categoryorder":"array","categoryarray":["5","10","15","20"],"nticks":null,"ticks":"outside","tickcolor":"rgba(0,0,0,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":true,"linecolor":"rgba(0,0,0,1)","linewidth":0.66417600664176002,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"Size (mm)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"152f64fe2238a":{"x":{},"y":{},"type":"scatter"}},"cur_data":"152f64fe2238a","visdat":{"152f64fe2238a":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recruit-rugosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Recruit size (mm) of all coral recruits compared the different rugosity values of the sculptures
+</figcaption>
+</figure>
+</div>
+</div>
+<section id="create-plot-function" class="level3">
+<h3 class="anchored" data-anchor-id="create-plot-function">Create Plot Function</h3>
+<p>Comparing recruit size vs exposure per sculpture</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>plot_exposure <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">data =</span> clean_recruits, sculpture_name) {</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> <span class="fu">filter</span>(sculpture <span class="sc">==</span> sculpture_name)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  pal <span class="ot">&lt;-</span> <span class="fu">pnw_palette</span>(<span class="st">"Lake"</span>, <span class="dv">2</span>, <span class="at">type =</span> <span class="st">"discrete"</span>) <span class="co"># specific color palette **aesthetic**</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> exposure, <span class="at">y =</span> size_mm, <span class="at">fill =</span> exposure, <span class="at">color =</span> exposure)) <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> pal, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(<span class="at">values =</span> pal, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">title =</span> sculpture_name,</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">"Exposure"</span>,</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">"Recruit size (mm)"</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_bw</span>()</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_exposure</span>(<span class="at">sculpture_name =</span> <span class="st">"sculpture1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-plot-exposure" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-plot-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Chang_final_files/figure-html/fig-plot-exposure-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plot-exposure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Recruit size (mm) of all coral recruits in exposed vs protected areas of the sculpture 1(rugosity = 7.059)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_exposure</span>(<span class="at">sculpture_name =</span> <span class="st">"sculpture2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-plot-exposure2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-plot-exposure2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Chang_final_files/figure-html/fig-plot-exposure2-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plot-exposure2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Recruit size (mm) of all coral recruits in exposed vs protected areas of the sculpture 2(rugosity = 3.639)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>exposure_animate <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(combine_structures,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">aes</span>(<span class="at">x =</span> rugosity, <span class="at">y =</span> size_mm,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">color =</span> exposure, <span class="at">group =</span> sculpture)) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">8</span>) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rugosity"</span>, <span class="at">y =</span> <span class="st">"Recruit Size (mm)"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Recruits: {closest_state}"</span>) <span class="sc">+</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="st">"Exposure"</span>, <span class="at">values =</span> <span class="fu">pnw_palette</span>(<span class="st">"Lake"</span>, <span class="dv">2</span>)) <span class="sc">+</span> <span class="co">#pretty colors again</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_states</span>(exposure, <span class="at">transition_length =</span> <span class="dv">3</span>, <span class="at">state_length =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># transition wait time</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ease_aes</span>(<span class="st">"linear"</span>)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(exposure_animate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Chang_final_files/figure-html/unnamed-chunk-11-1.gif" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anim_save</span>(<span class="fu">here</span>(<span class="st">"Week_05"</span>, <span class="st">"output"</span>, <span class="st">"penguin_animation.gif"</span>), <span class="at">animation =</span> exposure_animate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sculpture_exposure <span class="ot">&lt;-</span> combine_structures <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sculpture, rugosity, height, exposure) <span class="sc">|&gt;</span> <span class="co"># splits the data into groups</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="co"># counts the total number of recruits for each sculpture</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>fun <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(sculpture_exposure,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> rugosity, <span class="at">y =</span> height, <span class="at">size =</span> n, <span class="at">color =</span> exposure)) <span class="sc">+</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span> <span class="st">"Rugosity"</span>, <span class="at">y =</span> <span class="st">"Height (mm)"</span>)<span class="sc">+</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="st">"Exposure"</span>,</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>                     <span class="at">values =</span> <span class="fu">pnw_palette</span>(<span class="st">"Lake"</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="st">"Recruits"</span>, <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">15</span>)) <span class="sc">+</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(fun)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-fun" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-2706d900e564f5cb5dde" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-2706d900e564f5cb5dde">{"x":{"data":[{"x":[7.0587479499200665,3.639104183489823,4.2570738746144343,4.1741594047778277],"y":[0.3244902491569519,0.1970285177230835,0.20027488470077515,0.16717086732387543],"text":["rugosity: 7.058748<br />height: 0.3244902<br />n: 9<br />exposure: exposed","rugosity: 3.639104<br />height: 0.1970285<br />n: 1<br />exposure: exposed","rugosity: 4.257074<br />height: 0.2002749<br />n: 5<br />exposure: exposed","rugosity: 4.174159<br />height: 0.1671709<br />n: 2<br />exposure: exposed"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(74,145,82,1)","opacity":0.80000000000000004,"size":[56.692913385826778,18.897637795275593,45.622933462168731,32.260285628722158],"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(74,145,82,1)"}},"hoveron":"points","name":"exposed","legendgroup":"exposed","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[7.0587479499200665,3.639104183489823,4.2570738746144343,4.1741594047778277],"y":[0.3244902491569519,0.1970285177230835,0.20027488470077515,0.16717086732387543],"text":["rugosity: 7.058748<br />height: 0.3244902<br />n: 8<br />exposure: protected","rugosity: 3.639104<br />height: 0.1970285<br />n: 9<br />exposure: protected","rugosity: 4.257074<br />height: 0.2002749<br />n: 1<br />exposure: protected","rugosity: 4.174159<br />height: 0.1671709<br />n: 3<br />exposure: protected"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(133,182,206,1)","opacity":0.80000000000000004,"size":[54.251880819911257,56.692913385826778,18.897637795275593,37.795275590551185],"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(133,182,206,1)"}},"hoveron":"points","name":"protected","legendgroup":"protected","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":37.260273972602747,"l":48.949771689497723},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[3.4681219951683109,7.2297301382415791],"tickmode":"array","ticktext":["4","5","6","7"],"tickvals":[4,5,6,7],"categoryorder":"array","categoryarray":["4","5","6","7"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Rugosity","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.1593048982322216,0.33235621824860573],"tickmode":"array","ticktext":["0.20","0.25","0.30"],"tickvals":[0.20000000000000001,0.25,0.30000000000000004],"categoryorder":"array","categoryarray":["0.20","0.25","0.30"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Height (mm)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.66417600664176002,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Exposure<br />Recruits","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"152f65b361f2d":{"x":{},"y":{},"size":{},"colour":{},"type":"scatter"}},"cur_data":"152f65b361f2d","visdat":{"152f65b361f2d":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Correlation between rugosity and height of recruits accross all 4 sculptures displayed by total number of recruits
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>I found that sculptures 1 and 3 tended to have larger juvenile coral recruits, while sculptures 2 and 4 tended to have smaller coral recruits (Figure 1). This finding could be due to the mushroom-shaped sculptures displaying higher average rugosity and fractal dimension (Table 1). Since rugosity and fractal dimension are indicators of habitat complexity, juvenile recruits may prefer to settle on artificial reef sculptures with higher rugosity and fractal dimension because they are more protected from mortality pressures such as predation, wave energy, etc. Recruits that settle on sculptures with higher complexity measures may therefore have greater survival success during this critical development stage and are able to grow larger. However, we also found that juvenile recruit abundance did not display a perceptible pattern across sculpture type. While mushroom-shaped sculpture 3 had the highest amount of recruits, dome-shaped sculpture 2 had the second highest recruit abundance (Figure 2). Mushroom- shaped sculpture 1 had third highest recruit abundance, and dome-shaped sculpture 4 had the lowest recruit abundance. Therefore, more data is needed to determine the relationship between sculpture complexity and juvenile recruit abundance. Juvenile recruits with smaller body size tended to be found on protected sculpture surfaces (Figure _). This finding indicates that during settlement, coral larvae prefer to settle on substrate that is shielded from mortality pressures, such as in crevices or under overhangs. However, settling on protected surfaces may have a trade-off with light availability. Recruits on exposed surfaces had larger body size on average, so larvae that settle on exposed surfaces may be able to grow larger due to the increased light availability despite exposed surfaces posing greater mortality risks.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Donovan, M. K., Alves, C., Burns, J., Drury, C., Meier, O. W., Ritson-Williams, R., Cunning, R., Dunn, R. P., Goodbody-Gringley, G., Henderson, L. M., Knapp, I. S., Levy, J., Logan, C. A., Mudge, L., Sullivan, C., Gates, R. D., &amp; Asner, G. P. 2022. From polyps to pixels: Understanding coral reef resilience to local and global change across scales. Landscape Ecology, 38(3), 737–752.</p>
+<p>Nugraha, W.A., Mubarak, F., Husaini, E., Evendi, H. 2020. The Correlation of Coral Reef Cover and Rugosity with Coral Reef Fish Density in East Java Waters. Jurnal Ilmiah Perikanan Dan Kelautan [Surabaya], 12(1), 131–39.</p>
+<p>Reichert, J., Hendrikje, J., Rottmueller, M., Nims, A.D., Rova, L.H., Drury, C., Madin, J.2026. Cylindrical, Pylon-like Structures with Helix Recesses Enhance Coral Larval Recruitment.” Ecological Engineering, 226(107912). h</p>
+<p>Turnlund, A. C., O’Brien, P. A., Rix, L., Webster, N., Lurgi, M., &amp; Vanwonterghem, I. 2025. Understanding the role of micro-organisms in the settlement of coral larvae through community ecology. Marine Biology, 172(3).</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
