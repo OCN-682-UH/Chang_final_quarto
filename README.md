@@ -1,5 +1,8 @@
 # Chang_final_quarto
 
+
+For my final project I used reef geometry and juvenile recruit data to tell a story of coral larval settlement in correlation to reef complexity. This data is from the MBIO 640 class I simultaneously took with Josh Madin.
+
 ## Introduction
 
 Coral reefs are declining world wide due to rising global temperatures and other environmental stressors (Donovan et al., 2022). A critical stage in the coral life cycle is larval settlement, which also represents population bottlenecks. Following spawning, coral larvae face high mortality rates when locating suitable substrates that support settlement and metamorphosis(Turnland et al., 2025). Characteristics of these settlement habitats can influence recruitment and survival(Reichert et al., 2025), thus aiding the recovery of coral populations.
