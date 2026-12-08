@@ -7,7 +7,7 @@ For my final project I used reef geometry and juvenile recruit data to tell a st
 Four sculptures had been created by an artist one year ago to test the hypothesis of coral recruitment correlating to reef complexity.
 In this project, I looked at the four underwater sculptures with different shapes and designs following one year of deployment. The aim of this study was to determine whether rugosity and exposure were correlated to juvenile coral abundance and size across the four underwater sculptures. By evaluating these relationships, I hope to better understand how the physical complexity of artificial reef can influence coral recruitment, and inform the design of future restoration efforts.
 
-***Published Quarto Document***: [final_chang](https://01a256f6-811a-94be-2586-bc4142653e43.share.connect.posit.cloud/).
+#### ***Published Quarto Document***: [final_chang](https://01a256f6-811a-94be-2586-bc4142653e43.share.connect.posit.cloud/).
 
 ![coral larvae](https://upload.wikimedia.org/wikipedia/commons/3/38/Coral_Larvae.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
 
@@ -41,8 +41,8 @@ MBIO 640 course in Marine Biology Department with Josh Madin.
 
 ### Data Collection:
 Team members collected data on 24 October 2026 directly offshore of Moku o Loʻe, Kāneʻohe Hawaiʻi. 
-** Photogrammetry **: Rapid photos were taken of each sculpture underwater and further developed in Metashape using Agisoft Software to generate 3D orthomosaics.
-** Recruits **: Juvenile coral recruits were counted, measured, and located on each sculpture.
+**Photogrammetry**: Rapid photos were taken of each sculpture underwater and further developed in Metashape using Agisoft Software to generate 3D orthomosaics.
+**Recruits**: Juvenile coral recruits were counted, measured, and located on each sculpture.
 
 ### Data:
 
